@@ -21,8 +21,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests
-      - name: Fetch data every 10 minutes (6 times)
+      - run: pip install requests pandas
+      - name: Fetch Taichung data every 10 minutes (6 times)
         env:
           TDX_CLIENT_ID: ${{ secrets.TDX_CLIENT_ID }}
           TDX_CLIENT_SECRET: ${{ secrets.TDX_CLIENT_SECRET }}
@@ -33,9 +33,9 @@ jobs:
             for attempt in 1 2 3; do
               git fetch -q origin main
               git reset -q --hard origin/main
-              python collect.py || { echo "fetch failed"; break; }
+              python collect_taichung.py || { echo "fetch failed"; break; }
               git add data/
-              git commit -q -m "data $(TZ=Asia/Taipei date +'%F %H:%M')" || break
+              git commit -q -m "taichung $(TZ=Asia/Taipei date +'%F %H:%M')" || break
               if git push -q origin HEAD:main; then echo "saved"; break; fi
               echo "push conflict, retry $attempt"
               sleep 5
