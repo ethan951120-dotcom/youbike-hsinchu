@@ -44,6 +44,8 @@ STATIC = [
     ("bus_stops", f"Bus/Stop/City/{CITY}"),
     ("road_sections", f"Road/Traffic/Section/City/{CITY}"),
     ("road_section_shapes", f"Road/Traffic/SectionShape/City/{CITY}"),
+    ("tra_stations", "Rail/TRA/Station"),            # 台鐵車站座標（全台）
+    ("mrt_stations", "Rail/Metro/Station/TMRT"),     # 台中捷運車站座標
 ]
 
 
