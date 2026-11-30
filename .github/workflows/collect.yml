@@ -1,4 +1,4 @@
-name: Collect YouBike data
+name: Collect Taichung data
 
 on:
   schedule:
